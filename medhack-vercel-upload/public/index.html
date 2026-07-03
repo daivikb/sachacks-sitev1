@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MediHack 2026 Comic Reader</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23d9462f'/%3E%3Cpath d='M28 14h8v14h14v8H36v14h-8V36H14v-8h14z' fill='%23fff7df'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@600;700;800;900&family=Permanent+Marker&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=20" />
+  </head>
+  <body>
+    <div class="paper-grain" aria-hidden="true"></div>
+
+    <main class="reader-shell" aria-label="MediHack comic reader">
+      <header class="reader-header">
+        <a class="brand" href="#" aria-label="MediHack reader home">
+          <span class="brand-mark">+</span>
+          <span>MediHack</span>
+        </a>
+        <div class="issue-meta">
+          <span>Issue 01</span>
+          <span id="pageCounter">Page 1 / 15</span>
+        </div>
+        <button class="nav-cta" data-open-register>Register</button>
+      </header>
+
+      <section class="book-wrap" aria-live="polite">
+        <button class="turn-button prev-button" data-prev aria-label="Previous page">
+          <span aria-hidden="true">‹</span>
+        </button>
+
+        <div class="book" id="book">
+          <article class="page narrow current" data-title="Cover" data-page="1">
+            <img src="assets/reference-panels/01-cover.png" alt="MediHack comic cover with issue date and hackathon title" />
+          </article>
+          <article class="page wide-art next" data-title="Inside the Body" data-page="2">
+            <img src="assets/reference-panels/02-body-battle.png" alt="Comic panel of cells and threats moving through the human body" />
+          </article>
+          <article class="page narrow" data-title="Threat Emerging" data-page="3">
+            <img src="assets/reference-panels/03-virus-register.png" alt="Comic panel with a virus creature and register now callout" />
+            <button class="page-hotspot" data-open-register>Register</button>
+          </article>
+          <article class="page medium-art" data-title="Mission Control" data-page="4">
+            <img src="assets/reference-panels/04-mission-control.png" alt="Hackers looking at a medical command center" />
+          </article>
+          <article class="page medium-art" data-title="The Team" data-page="5">
+            <img src="assets/reference-panels/05-team.png" alt="Diverse team of medical hackathon participants" />
+          </article>
+          <article class="page medium-art" data-title="Hospital Future" data-page="6">
+            <img src="assets/reference-panels/06-hospital.png" alt="Hospital building and healthier future caption" />
+          </article>
+          <article class="page narrow" data-title="Tracks" data-page="7">
+            <img src="assets/reference-panels/07-tracks.png" alt="Hackathon tracks including AI for health, mental health, biotech, and accessibility" />
+          </article>
+          <article class="page narrow" data-title="Timeline" data-page="8">
+            <img src="assets/reference-panels/08-timeline.png" alt="Hackathon timeline from applications to awards" />
+          </article>
+          <article class="page narrow" data-title="Prizes" data-page="9">
+            <img src="assets/reference-panels/09-prizes.png" alt="Prize chest with cash, internships, swag, and more" />
+          </article>
+          <article class="page narrow" data-title="Sponsors" data-page="10">
+            <img src="assets/reference-panels/10-sponsors.png" alt="Sponsor logos for the hackathon" />
+          </article>
+          <article class="page narrow" data-title="Why MediHack" data-page="11">
+            <img src="assets/reference-panels/11-why.png" alt="Why MediHack matters with doctor, patient, and global impact panels" />
+          </article>
+          <article class="page landscape" data-title="How It Works" data-page="12">
+            <img src="assets/reference-panels/12-how-it-works.png" alt="How it works comic sequence from apply to win impact" />
+          </article>
+          <article class="page landscape" data-title="FAQ" data-page="13">
+            <img src="assets/reference-panels/13-faq.png" alt="FAQ comic panels answering common questions" />
+          </article>
+          <article class="page finale" data-title="Join the Response Team" data-page="14">
+            <img src="assets/reference-panels/14-final-cta.png" alt="Join the response team register now comic finale" />
+            <button class="page-hotspot final-hotspot" data-open-register>Register Now</button>
+          </article>
+          <article class="page landscape footer-page" data-title="Credits" data-page="15">
+            <img src="assets/reference-panels/15-footer.png" alt="MediHack footer with social icons" />
+          </article>
+        </div>
+
+        <button class="turn-button next-button" data-next aria-label="Next page">
+          <span aria-hidden="true">›</span>
+        </button>
+      </section>
+
+      <footer class="reader-controls">
+        <div class="page-title">
+          <span id="pageTitle">Cover</span>
+        </div>
+        <div class="control-buttons">
+          <button class="small-button" data-prev>Back</button>
+          <button class="small-button primary" data-next>Next Page</button>
+        </div>
+      </footer>
+
+      <nav class="thumbnail-strip" aria-label="Comic page thumbnails"></nav>
+    </main>
+
+    <dialog class="register-modal" id="registerModal">
+      <form method="dialog">
+        <button class="close-button" aria-label="Close registration form">×</button>
+        <p class="eyebrow">Frontend preview</p>
+        <h2>Register Your Interest</h2>
+        <label>
+          Name
+          <input type="text" placeholder="Dr. Future Builder" />
+        </label>
+        <label>
+          Email
+          <input type="email" placeholder="you@example.com" />
+        </label>
+        <label>
+          Track
+          <select>
+            <option>AI for Health</option>
+            <option>Mental Health</option>
+            <option>Biotech</option>
+            <option>Accessibility</option>
+          </select>
+        </label>
+        <button class="burst-button" value="confirm">Send Signal</button>
+      </form>
+    </dialog>
+
+    <script src="script.js?v=20"></script>
+  </body>
+</html>
